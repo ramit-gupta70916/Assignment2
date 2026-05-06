@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration Form</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3d6d6;
+    margin: 0;
+}
+
+/* FORM CONTAINER */
+.container {
+    width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* LABEL + INPUT */
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* INLINE OPTIONS */
+.inline {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    font-size: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Registration Form</h2>
+
+    <div class="form-group">
+        <label>Roll No</label>
+        <input type="text" id="roll">
+    </div>
+
+    <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Father's Name</label>
+        <input type="text" id="father">
+    </div>
+
+    <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+    </div>
+
+    <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Gender</label>
+        <div class="inline">
+            <label><input type="radio" name="gender"> Male</label>
+            <label><input type="radio" name="gender"> Female</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Department</label>
+        <div class="inline">
+            <label><input type="checkbox"> CSE</label>
+            <label><input type="checkbox"> IT</label>
+            <label><input type="checkbox"> ECE</label>
+            <label><input type="checkbox"> Civil</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Course</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>MCA</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Upload Photo</label>
+        <input type="file">
+    </div>
+
+    <div class="form-group">
+        <label>City</label>
+        <textarea rows="1"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Address</label>
+        <textarea rows="3"></textarea>
+    </div>
+
+    <button onclick="validateForm()">Register</button>
+</div>
+
+<script>
+function validateForm() {
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    // Clear errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("mobileError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+
+    let valid = true;
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    if (mobile.length !== 10 || isNaN(mobile)) {
+        document.getElementById("mobileError").innerText = "Enter valid 10-digit mobile number";
+        valid = false;
+    }
+
+    if (!email.includes("@")) {
+        document.getElementById("emailError").innerText = "Enter valid email";
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Registration Successful ✅");
+    }
+}
+</script>
+
+</body>
+</html>

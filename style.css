@@ -1,0 +1,124 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* LOGIN BACKGROUND */
+body.login-page {
+    height: 100vh;
+    background: radial-gradient(circle, #5a7bd8, #2c3e91);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN CARD */
+.login-card {
+    width: 320px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* INPUT FOCUS */
+input:focus, select:focus, textarea:focus {
+    border-color: #4facfe;
+    outline: none;
+    box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* LINK TEXT */
+.link {
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* REGISTER PAGE BACKGROUND */
+body.register-page {
+    background: #f5d6d6;
+    padding: 20px;
+}
+
+/* REGISTRATION CONTAINER */
+.register-container {
+    width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* HEADING */
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* LABEL */
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* INLINE (RADIO & CHECKBOX) */
+.inline {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* TEXTAREA */
+textarea {
+    resize: none;
+}
